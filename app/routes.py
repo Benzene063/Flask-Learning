@@ -98,11 +98,11 @@ def register():
         return redirect(url_for('index'))
     form = RegistrationForm()
     if form.validate_on_submit():
-        user = User(username=form.username.data, email=form.email.data)
+        user = User(username=form.username.data, email=form.email.data) # pyright: ignore[reportCallIssue]
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
-        flash('Congrats, you are registered to this shitty website')
+        flash('Congrats, you are registered to this website')
         return redirect(url_for('login'))
     return render_template('register.html',title='Register',form=form)
 
@@ -145,7 +145,7 @@ def before_request():
 @app.route('/edit_profile',methods=['GET','POST'])
 @login_required
 def edit_profile():
-    form = EditProfileForm()
+    form = EditProfileForm(current_user.username)
     if form.validate_on_submit():
         # We copy the data from the form into the user object and then write the object to the database
         current_user.username = form.username.data

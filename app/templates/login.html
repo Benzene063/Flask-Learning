@@ -7,6 +7,11 @@
 <h1>Sign In</h1>
 <form action="" method="post" novalidate>
     {{ form.hidden_tag() }}
+    <!--
+        Requires `SECRET_KEY` in `Config 
+        browsers auto-attach site cookies on cross-origin form POSTs from malicious sites.
+        look at learning.md for more
+    -->
     <p>
         {{ form.username.label }} <br>
         {{ form.username(size=32) }} <br>

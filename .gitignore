@@ -28,3 +28,5 @@ ENV/
 app/alembic_working.md
 .gemini
 app/experiment_shit.ipynb
+logs/
+log/

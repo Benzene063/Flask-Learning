@@ -5,6 +5,8 @@ import sqlalchemy as sa
 from app import db
 from app.models import User
 
+# notice how wtforms is the one that gives all the fields and other stuff(stringfield, etc)
+# and flask_wtf is the one that makes it flask compatible by using python classes and web forms and fields as class variable
 class LoginForm(FlaskForm):
     username = StringField('username', validators=[DataRequired()]) #username is object of stringfield
     password = PasswordField('password', validators=[DataRequired()])
@@ -50,3 +52,15 @@ class EditProfileForm(FlaskForm):
     #                                               ^Length, which will make sure that the text entered is between 0 and 140 characters
     #                                                the space we have allocated for the corresponding field in the database.
     submit = SubmitField('Submit')
+
+    def __init__(self, original_username, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.original_username = original_username
+
+    def validate_username(self, username):
+        if username.data != self.original_username:
+            user = db.session.scalar(sa.select(User).where(
+                User.username == username.data
+            ))
+            if user is not None:
+                raise ValidationError('Please use a different username.')
